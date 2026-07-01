@@ -518,9 +518,9 @@ export default function ChatListPage() {
           setClient(sc);
         }
 
-        const ch = (client ?? sc).channel("messaging", {
+        const channelId = [String(meId), peerId].sort().join("--");
+        const ch = (client ?? sc).channel("messaging", channelId, {
           members: [String(meId), peerId],
-          distinct: true,
         });
 
         await ch.watch();

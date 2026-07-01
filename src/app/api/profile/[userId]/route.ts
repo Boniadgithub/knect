@@ -38,7 +38,7 @@ export async function GET(
         where: { uploadedById: user.id },
         orderBy: { createdAt: "desc" },
         take: 5,
-        select: { id: true, title: true, createdAt: true },
+        select: { id: true, name: true, createdAt: true },
       }),
       prisma.event.findMany({
         where: { createdById: user.id },
@@ -80,8 +80,8 @@ export async function GET(
       university: user.university ?? null,
       department: user.department ?? null,
       yearOfStudy: user.yearOfStudy ?? null,
-      about: user.about ?? null,
-      researchFocusSkills: user.researchFocusSkills ?? null,
+      about: user.bio ?? null,
+      researchFocusSkills: user.researchFocus ?? null,
       contributions: {
         posts: postsCount,
         resources: resourcesCount,

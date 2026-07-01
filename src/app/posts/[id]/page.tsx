@@ -21,7 +21,7 @@ export default async function PostPage({ params }: { params: { id: string } }) {
 
   const postForClient = {
     id: post.id,
-    title: post.title,
+    title: post.title ?? undefined,
     content: post.content,
     imageUrl: post.imageUrl ?? '',
     tags: post.tags ?? [],

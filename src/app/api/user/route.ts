@@ -17,7 +17,7 @@ export async function POST(request: Request) {
 
     const user = await prisma.user.update({
       where: { id: userId },
-      data: { name, about: typeof about === 'string' ? about : bio, username, image, location },
+      data: { name, bio: typeof about === 'string' ? about : bio, username, image, location },
     });
 
     return NextResponse.json({ user });
